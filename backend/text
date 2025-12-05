@@ -1,0 +1,39 @@
+# CRUD: leer, actualizar, eliminar, crear 
+# Decorador: Modifica una función 
+# Endpoint: Es una url de tu API que ejecuta una función y devuelve una respuesta, en nuestro caso el primer Endpoint=/activos 
+# Que es post: Es un metodo http, usado para crear datos y enviar informacion desde el cliente al backend, enviar JSON, enviar formularios, enviar archivos, etc...
+# Cuando creas un nuevo activo en tuaplicación,estas usando POST 
+# Que envia POST?: Envia un codigo, un body o cuerpo(datos) envia texto que contienen la información que quieren guardar 
+# Que hace flask con ese body?: Flask recibe la petición y te da acceso a ella usando(request = pedido) 
+# Que es Request: Es un objeto que representa todo lo que el cliente envio y recibe 
+# Como lees ese body con request  
+# @app.route('/activos', methods=['POST']) Es un decorador de flask que asocia la funcion crear activos con la URL activos, es decir que esa funcion solo debe ejecutarse cuando se recibe una solicitud POST
+# def crear_activo()  Define la funcion de python que se ejecuta cuando se accede a la ruta 
+# data = request.get_json() Recupera los datos, es decir el nuevo activo que el cliente envio del cuerpo de la solicitud 
+# conn = get_connection() Establece la conexion con la base de datos
+# with conn.cursor() as cursor: Crea un cursor apartir de la conexion, el cursor es el objeto que se utiliza para ejecutar comandos sql. el bloque with: Asegura que el cursor se cierre automaticamente despues 
+# sql = "INSERT INTO activos (nombreActivo, ubicacion, estado) VALUES (%s, %s, %s)"  Define la consulta para insertar datos, %: Placeholder(marcadores de posicion), que se reemplazaran de forma segura con los valores de la variables
+# cursor.execute(sql, (data['nombreActivo'], data['ubicacion'], data['estado'])) Esta linea ejecuta la consulta sql que ya creamos, los valores se pasan como una dupla, previene ataque
+# conn.commit()  Permite guardar los cambios de forma permanente 
+# conn.close()  Cierra la conexion a la base de datos 
+# fetch : es la funcion nativa del navegardor para hacerse peticiones http y traer o recivir datos de un servidor 
+# QUE HACE : 1 dvuelve un Promise
+#            2 por defecto hace un get pero puedes cambiar metodos, header, body, etc.
+#            3 La respuesta la tienen que convertir a json 
+#            4 se gestiona con .the .cap o con await
+# Note: Assuming DB column is 'nombreActivo' based on previous GET response, 
+# but user code used 'nombre'. I will use 'nombreActivo' to match the JSON key 
+# and likely the DB schema if it matches the GET response keys.
+# If DB column is actually 'nombre', I'll need to change the SQL column name but keep data["nombreActivo"]
+# Let's assume DB column is 'nombreActivo' for now.
+# Enetpoint : es una URL de tu appi que ejecuta una funcion y devulve una tespuesta en nuestro caso el primer enetponint /Activos 
+# with : reprensenta un content manayer, (crea un contexto/inicia un codigo y lo cierra)
+
+
+
+# Reglas para gestionar nuestro proyecto con git y GitHub
+
+# 1: Nunca toques cambios directamente en main, main es la versión sagrada o principal. Es la versión que esta en producción
+
+# 2: El ciclo de vida profesional(the workflow) cada vez que vayas a hacer algo (arreglar un bug, crear un boton, cambiar un color, sigue estos 5 pasos)
+# 1- Paso Sincronizar(Start fresh) Antes de empezar, asegurate de estar en main y tener lo ultimo.
